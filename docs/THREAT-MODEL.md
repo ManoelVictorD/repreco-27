@@ -43,7 +43,7 @@ simplesmente não existe neste projeto.
 | Navegador | CSP via `<meta>`; sem script/fonte/imagem de terceiros em runtime; fontes auto-hospedadas |
 | Dependências | Lockfile versionado; Dependabot (npm + Actions); `npm audit` no CI; Trivy (HIGH/CRITICAL) no CI; Semgrep (SAST) no CI |
 | Segredos | Nenhum segredo existe no projeto; Gitleaks com varredura de histórico completo no CI (bloqueante) |
-| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima |
+| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima; branch `main` protegida (status checks obrigatórios do CI — lint+testes+build, Gitleaks, Trivy, Semgrep, CodeQL — sem exigência de PR; force-push e deleção bloqueados) |
 | Privacidade | Sem analytics, sem rastreador; nada é enviado — o catálogo nunca sai do navegador |
 | Dados | Exportar CSV/PDF é o backup (a v1 não tem importar backup de volta — ver roadmap) |
 
