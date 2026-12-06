@@ -1,0 +1,42 @@
+name: Scorecard
+
+# OSSF Scorecard — leitura da postura de segurança da cadeia de suprimento
+# (dependências fixadas, permissões de token, branch protection, etc.).
+# Roda sem bloquear o CI: o resultado vai para o code scanning (SARIF) e é
+# publicado no https://securityscorecards.dev (repo público). Não falha o
+# workflow por pontuação baixa — os achados são acompanhados na aba Security.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # semanal, segundas 06:00 UTC
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  analysis:
+    name: Scorecard (OSSF)
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      id-token: write
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Scorecard — análise da cadeia de suprimento
+        uses: ossf/scorecard-action@v2.4.2
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+
+      - name: Enviar SARIF ao code scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif

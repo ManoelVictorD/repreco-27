@@ -69,6 +69,34 @@ jobs:
         with:
           sarif_file: semgrep.sarif
 
+  codeql:
+    name: CodeQL (security-extended)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: CodeQL — init (query pack security-extended)
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - name: CodeQL — análise
+        uses: github/codeql-action/analyze@v3
+
+  dependency-review:
+    name: Dependency review (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependency review — bloqueia PR que introduza dependência vulnerável
+        uses: actions/dependency-review-action@v4
+
   trivy:
     name: Trivy (dependências)
     runs-on: ubuntu-latest
