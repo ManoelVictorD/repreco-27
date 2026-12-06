@@ -36,7 +36,7 @@ simplesmente não existe neste projeto.
 
 | Camada | Controle |
 |---|---|
-| Cálculo | Centavos inteiros (nunca float para R$); preço novo preserva a margem em R$ exatamente; 51 testes automatizados, incluindo casos de borda da transição |
+| Cálculo | Centavos inteiros (nunca float para R$); preço novo preserva a margem em R$ exatamente; 52 testes automatizados, incluindo casos de borda da transição |
 | Entrada | Parser tolerante com validação de todas as entradas (CSV, formulário, alíquotas); linhas inválidas rejeitadas com motivo e número da linha; sem `eval`, sem `dangerouslySetInnerHTML` |
 | Exportação | Neutralização de injeção de fórmula: célula que começa com `=`, `+`, `-`, `@`, tab ou CR ganha apóstrofo inicial (marcador de texto do Excel); testado |
 | Alíquotas | Dados versionados (versão + fontes + data) em `src/data/aliquotas.json`; edição pelo usuário é explícita e visível; aviso "confirme com o seu contador" na tela e no README |
@@ -46,6 +46,31 @@ simplesmente não existe neste projeto.
 | Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima |
 | Privacidade | Sem analytics, sem rastreador; nada é enviado — o catálogo nunca sai do navegador |
 | Dados | Exportar CSV/PDF é o backup (a v1 não tem importar backup de volta — ver roadmap) |
+
+## Vulnerabilidades corrigidas (2026-12-06)
+
+O CI passou a bloquear em alta/crítica (`npm audit --audit-level=high`) e
+expôs 3 vulnerabilidades nas dependências de build. Todas corrigidas numa
+só mudança, validada localmente antes do envio (`npm ci` limpo, typecheck,
+52/52 testes, build com PWA gerando o service worker):
+
+1. **vite 5.4.21 — HIGH (GHSA-587h-7wmj-h5pm).** launch-editor: bypass de
+   `fs.existsSync()` no Windows. CORRIGIDO: vite 5.4.21 → 6.4.6.
+2. **vitest 2.1.9 — CRITICAL (GHSA-5xrq-8626-4rwp).** Vitest UI server:
+   leitura/execução arbitrária de arquivo. CORRIGIDO: vitest 2.1.9 → 3.2.7.
+3. **tinypool 1.1.1 — 2× CRITICAL RCE (GHSA-5gmw-xhrv-c9v3,
+   GHSA-85c8-ppgw-ccpr).** Prototype Pollution gadget em worker options.
+   CORRIGIDO: `overrides` no `package.json` fixa tinypool em 2.2.0
+   (o vitest 3.2.7 ainda puxa tinypool ^1.1.1 — sem o override o audit
+   continuaria vermelho).
+4. **vite-plugin-pwa 0.20.5 → 1.3.0.** O plugin 0.20.5 declarava peer
+   vite ^3||^4||^5 e impedia o bump do vite 6 (o `npm ci` rejeitava a
+   árvore). A 1.3.0 suporta vite 6 (peer vite ^3||^4||^5||^6||^7||^8).
+   Breaking change da 1.0.0: só o peer `@vite-pwa/assets-generator` → v1.0.0
+   (não usamos `pwaAssets`); a 1.3.0 só adiciona suporte a vite 8 e o
+   callback `onNeedReload`. Nenhuma mudança de configuração foi necessária:
+   o PWA continua gerando o service worker (`dist/sw.js`, precache de
+   7 entradas) e o manifest. Junto: @vitejs/plugin-react 4.7.0 → 5.2.0.
 
 ## Riscos aceitos (registrados, não ignorados)
 
@@ -64,3 +89,9 @@ simplesmente não existe neste projeto.
 4. **Trivy/Semgrep só cobrem vulnerabilidades conhecidas.** Zero-day em
    dependência não é detectado. Mitigação: Dependabot contínuo + poucas
    dependências diretas.
+5. **@vitest/mocker — MEDIUM (GHSA-82fw-gwwq-j7x9).** Path Traversal /
+   leitura arbitrária de arquivo via mock redirect. Afeta vitest 3.2.7
+   (faixa >= 2.1.0, < 4.1.11); o fix exige vitest 4.1.12 (major). Aceito
+   por enquanto: é devDependency (só roda nos testes, nunca no site nem
+   no build de produção) e o audit bloqueante é só alta/crítica, então
+   não trava o CI. Revisitar quando o vitest 4.x for avaliado.
