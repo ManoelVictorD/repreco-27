@@ -10,6 +10,10 @@
  *
  * Linhas com erro NÃO quebram a importação: são listadas com o número da
  * linha e o motivo, para o usuário corrigir e reimportar.
+ *
+ * Limites (A10/A20 — o CSV do usuário é dado não confiável): máx. 5.000
+ * linhas; preço/custo até R$ 9.999.999.999,99 (acima disso a linha é
+ * rejeitada — evita Infinity em centavos inteiros).
  */
 import { reaisParaCentavos } from './calc'
 import type { CatalogItem, ItemResultado, Reducao } from './calc'
@@ -111,7 +115,7 @@ export function parseNumeroBr(texto: string): number | null {
 }
 
 export function parseReducao(texto: string): Reducao | null {
-  const t = texto.trim().toLowerCase().replace('%', '').replace(/\s/g, '')
+  const t = texto.trim().toLowerCase().replace(/%/g, '').replace(/\s/g, '')
   if (t === '' || t === 'nenhuma' || t === '0' || t === 'semreducao' || t === 'cheia') return 'nenhuma'
   if (t === 'zero' || t === 'aliquotazero') return 'zero'
   if (t === '60' || t === 'reducao60' || t === 'reducaode60') return 'reducao60'
@@ -125,10 +129,19 @@ export function novoId(): string {
   return `item-${Date.now().toString(36)}-${contadorId}`
 }
 
+export const MAX_LINHAS_CSV = 5000
+
 export function parseCsvCatalogo(texto: string): ResultadoImportacao {
   const semBom = texto.replace(/^\uFEFF/, '')
   const linhas = semBom.split(/\r\n|\r|\n/).filter((l) => l.trim() !== '')
   if (linhas.length === 0) return { itens: [], erros: [], totalLinhas: 0 }
+  if (linhas.length - 1 > MAX_LINHAS_CSV) {
+    return {
+      itens: [],
+      erros: [{ linha: 1, motivo: `Limite de ${MAX_LINHAS_CSV} linhas excedido (${linhas.length - 1} linhas).` }],
+      totalLinhas: linhas.length,
+    }
+  }
   const delimitador = detectarDelimitador(linhas[0])
   const cabecalhos = dividirLinha(linhas[0], delimitador).map((c) => CABECALHOS[normalizarCabecalho(c)] ?? '')
   if (!cabecalhos.includes('produto') || !cabecalhos.includes('preco')) {
@@ -154,13 +167,13 @@ export function parseCsvCatalogo(texto: string): ResultadoImportacao {
       continue
     }
     const preco = parseNumeroBr(precoTexto)
-    if (preco === null || preco < 0) {
+    if (preco === null || preco < 0 || preco > 9_999_999_999) {
       erros.push({ linha: numeroLinha, motivo: `Preço inválido: "${precoTexto}". Use número, ex.: 19,90.` })
       continue
     }
     const custoTexto = get('custo')
     const custo = custoTexto === '' ? null : parseNumeroBr(custoTexto)
-    if (custoTexto !== '' && (custo === null || custo < 0)) {
+    if (custoTexto !== '' && (custo === null || custo < 0 || custo > 9_999_999_999)) {
       erros.push({ linha: numeroLinha, motivo: `Custo inválido: "${custoTexto}".` })
       continue
     }
@@ -206,7 +219,7 @@ function escaparCsv(valor: string): string {
   // Neutraliza injeção de fórmula (CSV injection, OWASP): valor que começa
   // com =, +, -, @, tab ou CR pode virar fórmula ao abrir no Excel/Sheets.
   // O apóstrofo inicial é o marcador de texto do Excel (não aparece na célula).
-  const seguro = /^[=+\-@\t\r]/.test(valor) ? `'${valor}` : valor
+  const seguro = /^\s*[=+\-@\t\r]/.test(valor) ? `'${valor}` : valor
   return /[";\n]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro
 }
 

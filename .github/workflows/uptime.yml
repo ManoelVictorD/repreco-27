@@ -1,0 +1,22 @@
+name: Uptime (Pages)
+
+# A28 — monitoramento de disponibilidade do site publicado (GitHub Pages).
+# Roda 1x ao dia e pode ser disparado manualmente. Se o site não responder
+# HTTP 200 em até 20s, o run falha e o GitHub notifica o dono do repositório.
+# Não usa nenhuma Action de terceiros (só `run: curl`) — nada para fixar
+# por SHA (A17). Timeout total do job: 5 minutos.
+on:
+  schedule:
+    - cron: '0 10 * * *' # diário, 07:00 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checar o site publicado
+        run: curl -fsS --max-time 20 https://manoelvictord.github.io/repreco-27/

@@ -30,6 +30,11 @@ export default function ImportPanel({ onImportar }: Props) {
   }
 
   const lerArquivo = (arquivo: File) => {
+    if (arquivo.size > 2 * 1024 * 1024) {
+      setErros([{ linha: 0, motivo: 'Arquivo muito grande (limite de 2 MB).' }])
+      setImportados(0)
+      return
+    }
     const leitor = new FileReader()
     leitor.onload = () => processar(String(leitor.result ?? ''))
     leitor.onerror = () => setErros([{ linha: 0, motivo: 'Não foi possível ler o arquivo.' }])
