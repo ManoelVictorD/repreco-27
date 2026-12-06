@@ -14,7 +14,11 @@ O repreco-27 é um simulador **offline-first**: não há backend, contas, autent
 
 ## Como reportar uma vulnerabilidade
 
-Abra uma issue no GitHub com o título `[SECURITY]` e a descrição do problema, **sem** incluir dados reais de catálogo ou credenciais. Ou envie e-mail para victorduarterabelo@gmail.com com o assunto `[repreco-27] Segurança`.
+**Não abra uma issue pública** com detalhes da falha. Reporte de forma privada
+em [GitHub Security Advisories](https://github.com/ManoelVictorD/repreco-27/security/advisories/new)
+("Report a vulnerability") ou envie e-mail para victorduarterabelo@gmail.com
+com o assunto `[repreco-27] Segurança`, sem incluir dados reais de catálogo
+ou credenciais.
 
 Vulnerabilidades confirmadas são corrigidas com prioridade e o fix é publicado com crédito ao repórter (se desejado).
 

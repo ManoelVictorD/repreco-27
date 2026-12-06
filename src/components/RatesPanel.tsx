@@ -21,7 +21,7 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+    <section className="ficha">
       <button
         type="button"
         onClick={() => setAberto((v) => !v)}
@@ -29,47 +29,48 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
         aria-expanded={aberto}
       >
         <span>
-          <span className="block text-base font-bold text-navy-900">
+          <span className="ficha-rotulo">Ficha 02 — Alíquotas</span>
+          <span className="mt-1 block font-serif text-lg font-bold text-razao-900">
             Alíquotas — dados versionados (v{dados.versao}, atualizados em {dados.atualizadoEm})
           </span>
-          <span className="block text-sm text-slate-500">
+          <span className="block text-sm text-tinta-suave">
             CBS de referência {formatarPct(dados.cbsReferenciaPct)} · IBS 2027–2028{' '}
             {formatarPct(dados.ibs2027_2028Pct)} · IBS pleno {formatarPct(dados.ibsPlenoEstimativaPct)}{' '}
             (estimativa — não é número oficial). Toque para ver e editar ano a ano.
           </span>
         </span>
-        <span className="ml-4 rounded-full bg-teal2/15 px-3 py-1 text-sm font-semibold text-teal-700">
+        <span className="ml-4 rounded-full bg-razao-100 px-3 py-1 text-sm font-semibold text-razao-800">
           {aberto ? 'Ocultar' : 'Editar'}
         </span>
       </button>
 
       {aberto && (
-        <div className="border-t border-slate-200 px-5 py-4">
-          <div className="mb-4 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900">
-            <p className="font-semibold">Atenção — leia antes de confiar nos números</p>
-            <ul className="mt-1 list-disc pl-5 space-y-1">
+        <div className="border-t border-papel-linha px-5 py-4">
+          <div className="nota-aviso">
+            <p className="font-bold">Atenção — leia antes de confiar nos números</p>
+            <ul className="mt-1 list-disc pl-5 space-y-1 font-normal">
               <li>{dados.avisos.cbsReferencia}</li>
               <li>{dados.avisos.ibsPleno}</li>
               <li>{dados.avisos.impostoSeletivo}</li>
             </ul>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-sm">
+          <div className="mt-4 overflow-x-auto">
+            <table className="livro-tabela w-full min-w-[560px] text-sm">
               <thead>
-                <tr className="text-left text-slate-500">
-                  <th className="py-2 pr-2">Ano</th>
-                  <th className="py-2 pr-2">CBS (%)</th>
-                  <th className="py-2 pr-2">IBS (%)</th>
-                  <th className="py-2 pr-2">ICMS/ISS restante (%)</th>
-                  <th className="py-2">O que muda</th>
+                <tr>
+                  <th>Ano</th>
+                  <th className="text-right">CBS (%)</th>
+                  <th className="text-right">IBS (%)</th>
+                  <th className="text-right">ICMS/ISS restante (%)</th>
+                  <th>O que muda</th>
                 </tr>
               </thead>
               <tbody>
                 {ANOS.map((ano) => (
-                  <tr key={ano} className="border-t border-slate-100">
-                    <td className="py-2 pr-2 font-bold text-navy-900">{ano}</td>
-                    <td className="py-2 pr-2">
+                  <tr key={ano}>
+                    <td className="px-3 py-2 font-serif font-bold text-razao-900">{ano}</td>
+                    <td className="livro-num px-3 py-2">
                       <input
                         type="number"
                         step="0.1"
@@ -77,11 +78,11 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
                         max="100"
                         value={dados.anos[String(ano)].cbsPct}
                         onChange={(e) => editar(ano, 'cbsPct', e.target.value)}
-                        className="w-20 rounded border border-slate-300 px-2 py-1"
+                        className="campo w-20 text-right font-mono tabular-nums"
                         aria-label={`CBS ${ano} em percentual`}
                       />
                     </td>
-                    <td className="py-2 pr-2">
+                    <td className="livro-num px-3 py-2">
                       <input
                         type="number"
                         step="0.01"
@@ -89,11 +90,11 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
                         max="100"
                         value={dados.anos[String(ano)].ibsPct}
                         onChange={(e) => editar(ano, 'ibsPct', e.target.value)}
-                        className="w-20 rounded border border-slate-300 px-2 py-1"
+                        className="campo w-20 text-right font-mono tabular-nums"
                         aria-label={`IBS ${ano} em percentual`}
                       />
                     </td>
-                    <td className="py-2 pr-2">
+                    <td className="livro-num px-3 py-2">
                       <input
                         type="number"
                         step="0.1"
@@ -101,11 +102,11 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
                         max="1"
                         value={dados.anos[String(ano)].fatorIcmsIss}
                         onChange={(e) => editar(ano, 'fatorIcmsIss', e.target.value)}
-                        className="w-20 rounded border border-slate-300 px-2 py-1"
+                        className="campo w-20 text-right font-mono tabular-nums"
                         aria-label={`Fator de ICMS/ISS restante em ${ano}`}
                       />
                     </td>
-                    <td className="py-2 text-slate-600">
+                    <td className="px-3 py-2 text-tinta-suave">
                       {ano <= 2028
                         ? 'CBS 11,2% (ref. − 0,1 p.p.); ICMS/ISS integrais'
                         : ano === 2033
@@ -118,16 +119,12 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
             </table>
           </div>
 
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-tinta-fraca">
             Os valores acima são os dados de trabalho do simulador. Eles ficam salvos só no seu
             navegador e podem ser restaurados a qualquer momento. Fonte dos dados:{' '}
             {dados.fontes.slice(0, 2).join(' · ')} — lista completa no README.
           </p>
-          <button
-            type="button"
-            onClick={onRestaurar}
-            className="mt-3 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-slate-50"
-          >
+          <button type="button" onClick={onRestaurar} className="btn-contorno mt-3">
             Restaurar alíquotas-padrão
           </button>
         </div>

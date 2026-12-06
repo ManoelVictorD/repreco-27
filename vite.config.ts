@@ -16,8 +16,8 @@ export default defineConfig({
         description:
           'Reprecifique o catálogo inteiro para 2027–2033 com margem preservada, ano a ano, offline.',
         lang: 'pt-BR',
-        theme_color: '#0a1628',
-        background_color: '#0a1628',
+        theme_color: '#14532d',
+        background_color: '#f7f5f0',
         display: 'standalone',
         start_url: '/repreco-27/',
         scope: '/repreco-27/',

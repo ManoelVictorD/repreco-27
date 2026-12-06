@@ -8,7 +8,22 @@
       name="description"
       content="Reprecifique o catálogo inteiro para a reforma tributária (2027–2033): preço novo por item com margem preservada, ano a ano, offline. Simulador informativo."
     />
-    <meta name="theme-color" content="#0a1628" />
+    <meta name="theme-color" content="#14532d" />
+    <!--
+      CSP via <meta>: o GitHub Pages não permite cabeçalhos customizados.
+      O app é 100% local: não carrega script, fonte, imagem ou dado de
+      terceiros — tudo é 'self' (o CSV do usuário nunca sai do navegador).
+      'unsafe-inline' em style-src é necessário porque o React aplica
+      estilos via atributos style. Nota: 'frame-ancestors' e 'report-uri'
+      são ignorados em CSP via <meta> (só valem em cabeçalho HTTP);
+      X-Content-Type-Options e Permissions-Policy também não têm efeito
+      via <meta> — limitação do Pages, registrada.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>repreco-27 — Reprecificação para a reforma tributária</title>
   </head>
   <body>
