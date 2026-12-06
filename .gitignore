@@ -1,0 +1,39 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.*
+
+# Build
+dist/
+dist-ssr/
+*.local
+
+# Logs e caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+*.tsbuildinfo
+
+# Testes e cobertura
+coverage/
+.nyc_output/
+
+# Editor e SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Ambiente (nunca versionar segredos)
+.env
+.env.*
+!.env.example
