@@ -114,4 +114,17 @@ describe('exportarCsv', () => {
     // O preço atual reimportado é o preço atual original.
     expect(reimportado.itens[0].precoAtualCents).toBe(2490)
   })
+
+  it('neutraliza injeção de fórmula na exportação (produto começando com =)', () => {
+    const importado = parseCsvCatalogo(
+      'produto;preco;custo;ncm_nbs;cclasstrib;reducao;is;federais_antigos;icms_iss\n=2+5;10,00;5,00;;;;0;0;0',
+    )
+    expect(importado.erros).toEqual([])
+    const resultados = importado.itens.map((it) => reprecificar(it, R2027))
+    const csv = exportarCsv(resultados, 2027)
+    // A célula do produto não pode começar com "=" crua (viraria fórmula no Excel).
+    const linha = csv.split('\n').find((l) => l.includes('2+5'))
+    expect(linha).toBeDefined()
+    expect(linha!.split(';')[0]).toBe("'=2+5")
+  })
 })

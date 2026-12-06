@@ -86,6 +86,19 @@ React 18 + Vite 5 + TypeScript + Tailwind CSS + Dexie (IndexedDB) + vite-plugin-
 - **Validação de entradas** em todas as bordas (CSV, formulário, alíquotas editáveis); linhas inválidas são rejeitadas com motivo, sem quebrar a importação.
 - **CI:** lint de tipos, testes, build, Gitleaks (histórico completo) e Dependabot. Veja [`SECURITY.md`](SECURITY.md).
 
+## Próximos passos / Roadmap
+
+A v1 é a versão recomendada; as expansões abaixo já estão definidas e documentadas (sem promessa de prazo):
+
+- **v2 — cenários comparados** — lado a lado 2027 vs 2033 por item; simulação "e se a CBS for X?" com alíquota editável por cenário; exportação por ano (todos os anos num só CSV).
+- **v2 — Simples Nacional** — opção DAS x regime regular por item (crédito transferido ao cliente PJ), com mix de clientes — sem afirmar qual opção é melhor; a ferramenta simula, o contador decide.
+- **v2 — validação de cClassTrib** — checagem do formato (6 dígitos) contra a tabela oficial embarcada, com comando de atualização dos dados.
+- **v2 — caixa com split payment** — ponte com o `caixa-split` (simulação de caixa dia a dia com split) — o preço novo alimenta a projeção de caixa.
+- **v2 — PWA offline total** — ícones PNG gerados, captura de tela de instalação e teste de uso sem rede.
+- **v3 — importação de NF-e/XML** — ler o XML da nota para preencher preço, NCM e cClassTrib automaticamente (sem sair do navegador).
+
+Detalhes em [`docs/architecture.md`](docs/architecture.md).
+
 ## Licença
 
 MIT — veja [`LICENSE`](LICENSE).

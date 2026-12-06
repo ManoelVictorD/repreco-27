@@ -203,7 +203,11 @@ export function parseCsvCatalogo(texto: string): ResultadoImportacao {
 }
 
 function escaparCsv(valor: string): string {
-  return /[";\n]/.test(valor) ? `"${valor.replace(/"/g, '""')}"` : valor
+  // Neutraliza injeção de fórmula (CSV injection, OWASP): valor que começa
+  // com =, +, -, @, tab ou CR pode virar fórmula ao abrir no Excel/Sheets.
+  // O apóstrofo inicial é o marcador de texto do Excel (não aparece na célula).
+  const seguro = /^[=+\-@\t\r]/.test(valor) ? `'${valor}` : valor
+  return /[";\n]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro
 }
 
 function brl(valorCents: number): string {
