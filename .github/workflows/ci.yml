@@ -35,8 +35,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Auditoria de dependências (não bloqueia)
-        run: npm audit --audit-level=high || true
+      - name: Auditoria de dependências (npm audit)
+        run: npm audit --audit-level=high
 
   gitleaks:
     name: gitleaks (histórico completo)
