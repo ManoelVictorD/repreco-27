@@ -138,7 +138,7 @@ export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: 
                       </span>
                     ) : r.impactoMargemPp > 0 ? (
                       <span className="delta-razao">
-                        ▲ +{formatarPp(r.impactoMargemPp)} <span className="text-xs font-normal">· ganho</span>
+                        ▲ {formatarPp(r.impactoMargemPp)} <span className="text-xs font-normal">· ganho</span>
                       </span>
                     ) : (
                       <span className="delta-neutro">— sem variação</span>

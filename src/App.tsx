@@ -34,7 +34,7 @@ function Delta({ valor, unidade }: { valor: number | null; unidade: 'pct' | 'pp'
   if (valor > 0)
     return (
       <span className="delta-tijolo">
-        ▲ +{texto} <span className="text-xs font-normal">· aumento</span>
+        ▲ {texto} <span className="text-xs font-normal">· aumento</span>
       </span>
     )
   if (valor < 0)
@@ -190,7 +190,7 @@ export default function App() {
                 </span>
               ) : resumo.impactoMedioMargemPp > 0 ? (
                 <span className="delta-razao">
-                  ▲ +{formatarPp(resumo.impactoMedioMargemPp)}{' '}
+                  ▲ {formatarPp(resumo.impactoMedioMargemPp)}{' '}
                   <span className="text-xs font-normal">· ganho</span>
                 </span>
               ) : (
