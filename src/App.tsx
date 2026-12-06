@@ -27,6 +27,25 @@ function baixar(nome: string, conteudo: string, tipo: string) {
   URL.revokeObjectURL(url)
 }
 
+/** Delta com seta + número + palavra — nunca só por cor. */
+function Delta({ valor, unidade }: { valor: number | null; unidade: 'pct' | 'pp' }) {
+  if (valor === null) return <span className="delta-neutro">—</span>
+  const texto = unidade === 'pct' ? formatarPct(valor) : formatarPp(valor)
+  if (valor > 0)
+    return (
+      <span className="delta-tijolo">
+        ▲ +{texto} <span className="text-xs font-normal">· aumento</span>
+      </span>
+    )
+  if (valor < 0)
+    return (
+      <span className="delta-razao">
+        ▼ {texto} <span className="text-xs font-normal">· redução</span>
+      </span>
+    )
+  return <span className="delta-neutro">— sem variação</span>
+}
+
 export default function App() {
   const [ano, setAno] = useState<Ano>(2027)
   const [itens, setItens] = useState<CatalogItem[]>([])
@@ -96,17 +115,21 @@ export default function App() {
   const imprimir = () => window.print()
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
-      <header className="bg-navy-900 text-white">
+    <div className="min-h-screen bg-papel-fundo font-sans text-tinta">
+      <header className="bg-razao-950 text-papel-fundo">
         <div className="mx-auto max-w-6xl px-4 py-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-teal2">Reforma tributária · 2027–2033</p>
-          <h1 className="mt-2 text-3xl font-extrabold leading-tight md:text-4xl">repreco-27</h1>
-          <p className="mt-2 max-w-2xl text-slate-300">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-razao-200">
+            Livro-caixa · Reforma tributária · 2027–2033
+          </p>
+          <h1 className="filete-duplo mt-2 pb-3 font-serif text-4xl font-bold leading-tight md:text-5xl">
+            repreco-27
+          </h1>
+          <p className="mt-4 max-w-2xl text-papel-linha">
             Reprecifique o catálogo inteiro para o novo modelo: a CBS é calculada por fora do preço, os
             tributos antigos somem e a margem muda item a item, ano a ano. Importe o CSV, escolha o ano e
             veja o preço novo com a margem preservada — tudo offline, nada sai do navegador.
           </p>
-          <p className="mt-4 inline-block rounded-lg border border-amber2/60 bg-amber2/10 px-3 py-2 text-sm font-semibold text-amber2">
+          <p className="mt-4 inline-block rounded-lg border border-tijolo-200/60 bg-tijolo-900/50 px-3 py-2 text-sm font-semibold text-tijolo-100">
             ⚠ {AVISO_CONTADOR}
           </p>
         </div>
@@ -114,8 +137,9 @@ export default function App() {
 
       <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
         {/* Seletor de ano */}
-        <section className="no-print rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-base font-bold text-navy-900">Ano da simulação</h2>
+        <section className="ficha no-print p-5">
+          <p className="ficha-rotulo">Ficha 01 — Exercício</p>
+          <h2 className="ficha-titulo mt-1">Ano da simulação</h2>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Ano da simulação">
             {ANOS.map((a) => (
               <button
@@ -123,41 +147,57 @@ export default function App() {
                 type="button"
                 onClick={() => setAno(a)}
                 aria-pressed={ano === a}
-                className={`rounded-lg px-4 py-2 text-sm font-bold ${
-                  ano === a ? 'bg-teal2 text-navy-900' : 'border border-slate-300 text-navy-900 hover:bg-slate-50'
+                className={`rounded-lg px-4 py-2 font-mono text-sm font-bold tabular-nums ${
+                  ano === a
+                    ? 'bg-razao-900 text-white shadow-ficha'
+                    : 'border border-taupe-linha bg-papel-ficha text-tinta hover:bg-papel-fundo'
                 }`}
               >
                 {a}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-sm text-slate-600">{linha?.texto}</p>
+          <p className="mt-3 text-sm text-tinta-suave">{linha?.texto}</p>
         </section>
 
         {/* Resumo */}
         <section className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resumo do catálogo">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase text-slate-500">Itens</p>
-            <p className="mt-1 text-2xl font-extrabold text-navy-900">{resumo.totalItens}</p>
+          <div className="ficha p-4">
+            <p className="ficha-rotulo">Itens</p>
+            <p className="mt-1 font-serif text-3xl font-bold tabular-nums text-razao-900">{resumo.totalItens}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase text-slate-500">Preço atual → novo</p>
-            <p className="mt-1 text-lg font-extrabold text-navy-900">
+          <div className="ficha p-4">
+            <p className="ficha-rotulo">Preço atual → novo</p>
+            <p className="mt-1 font-serif text-lg font-bold tabular-nums text-razao-900">
               {formatarBRL(resumo.somaPrecoAtualCents)} → {formatarBRL(resumo.somaPrecoNovoCents)}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase text-slate-500">Variação média de preço</p>
-            <p className="mt-1 text-2xl font-extrabold text-navy-900">
-              {resumo.variacaoMediaPct === null ? '—' : formatarPct(resumo.variacaoMediaPct)}
+          <div className="ficha p-4">
+            <p className="ficha-rotulo">Variação média de preço</p>
+            <p className="mt-1 font-serif text-2xl font-bold tabular-nums">
+              <Delta valor={resumo.variacaoMediaPct} unidade="pct" />
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase text-slate-500">Impacto médio na margem</p>
-            <p className={`mt-1 text-2xl font-extrabold ${(resumo.impactoMedioMargemPp ?? 0) < 0 ? 'text-red-700' : 'text-navy-900'}`}>
-              {resumo.impactoMedioMargemPp === null ? '—' : formatarPp(resumo.impactoMedioMargemPp)}
+          <div className="ficha p-4">
+            <p className="ficha-rotulo">Impacto médio na margem</p>
+            <p className="mt-1 font-serif text-2xl font-bold tabular-nums">
+              {resumo.impactoMedioMargemPp === null ? (
+                <span className="delta-neutro">—</span>
+              ) : resumo.impactoMedioMargemPp < 0 ? (
+                <span className="delta-tijolo">
+                  ▼ {formatarPp(resumo.impactoMedioMargemPp)}{' '}
+                  <span className="text-xs font-normal">· queda</span>
+                </span>
+              ) : resumo.impactoMedioMargemPp > 0 ? (
+                <span className="delta-razao">
+                  ▲ +{formatarPp(resumo.impactoMedioMargemPp)}{' '}
+                  <span className="text-xs font-normal">· ganho</span>
+                </span>
+              ) : (
+                <span className="delta-neutro">— sem variação</span>
+              )}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-tinta-fraca">
               {resumo.itensComQuedaDeMargem} {resumo.itensComQuedaDeMargem === 1 ? 'item perde' : 'itens perdem'} margem
               se o preço for mantido.
             </p>
@@ -182,20 +222,10 @@ export default function App() {
         />
 
         <div className="no-print flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={exportar}
-            disabled={resultados.length === 0}
-            className="rounded-lg bg-teal2 px-5 py-2.5 text-sm font-bold text-navy-900 hover:brightness-95 disabled:opacity-40"
-          >
+          <button type="button" onClick={exportar} disabled={resultados.length === 0} className="btn-razao px-5 py-2.5">
             Exportar CSV ({ano})
           </button>
-          <button
-            type="button"
-            onClick={imprimir}
-            disabled={resultados.length === 0}
-            className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 hover:bg-slate-50 disabled:opacity-40"
-          >
+          <button type="button" onClick={imprimir} disabled={resultados.length === 0} className="btn-contorno px-5 py-2.5">
             Exportar PDF (imprimir / salvar como PDF)
           </button>
           <button
@@ -204,18 +234,17 @@ export default function App() {
               if (window.confirm('Limpar todo o catálogo?')) setItens([])
             }}
             disabled={resultados.length === 0}
-            className="rounded-lg border border-red-200 px-5 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40"
+            className="btn-perigo-contorno px-5 py-2.5"
           >
             Limpar catálogo
           </button>
         </div>
 
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
-          ⚠ {AVISO_CONTADOR}
-        </p>
+        <p className="nota-aviso">⚠ {AVISO_CONTADOR}</p>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm">
-          <h2 className="text-base font-bold text-navy-900">Como o cálculo funciona</h2>
+        <section className="ficha p-5 text-sm text-tinta-suave">
+          <p className="ficha-rotulo">Método de cálculo</p>
+          <h2 className="ficha-titulo mt-1">Como o cálculo funciona</h2>
           <ol className="mt-2 list-decimal space-y-1 pl-5">
             <li>
               <strong>Base líquida:</strong> o preço atual sem os tributos antigos embutidos (PIS/Cofins/IPI e
@@ -239,16 +268,16 @@ export default function App() {
             sobre a base; o cálculo exato “por dentro” depende do regime. A alíquota plena do IBS (2029 em
             diante) é uma <strong>estimativa</strong>, não número oficial. O Imposto Seletivo depende da MP
             1.399/2026 virar lei. Detalhes e fontes em{' '}
-            <code className="rounded bg-slate-100 px-1">docs/architecture.md</code> e no README.
+            <code className="rounded bg-papel-fundo px-1 font-mono">docs/architecture.md</code> e no README.
           </p>
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-5 text-sm text-slate-500">
+      <footer className="border-t border-taupe-linha bg-papel-ficha">
+        <div className="mx-auto max-w-6xl px-4 py-5 text-sm text-tinta-fraca">
           <p>
-            <strong className="text-navy-900">repreco-27</strong> — simulador informativo, offline-first. Nada do
-            seu catálogo sai do navegador. {AVISO_CONTADOR}
+            <strong className="font-serif text-razao-900">repreco-27</strong> — simulador informativo, offline-first.
+            Nada do seu catálogo sai do navegador. {AVISO_CONTADOR}
           </p>
           <p className="mt-1">
             Dados de alíquotas v{aliquotas.versao} ({aliquotas.atualizadoEm}) · Código aberto (MIT) · Feito por Manoel

@@ -8,6 +8,96 @@
 
 body {
   font-family: Inter, system-ui, sans-serif;
+  background-color: #f7f5f0;
+  color: #1c1917;
+}
+
+/* Foco visível em todo elemento interativo (acessibilidade AA). */
+:focus-visible {
+  outline: 2px solid #14532d;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@layer components {
+  /* ——— Livro-caixa: fichas ——— */
+  /* Ficha: cartão de papel claro, borda fina taupe, filete verde do razão no topo. */
+  .ficha {
+    @apply rounded-lg border border-taupe-linha bg-papel-ficha shadow-ficha;
+  }
+  .ficha-titulo {
+    @apply font-serif text-lg font-bold text-razao-900;
+  }
+  .ficha-rotulo {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-tinta-fraca;
+  }
+
+  /* ——— Livro-caixa: tabelas ——— */
+  /* Cabeçalho verde-razão com texto claro; linhas pautadas finas; zebrado sutil em papel. */
+  .livro-tabela thead tr {
+    @apply bg-razao-900 text-left text-papel-fundo;
+  }
+  .livro-tabela thead th {
+    @apply px-3 py-2.5 font-serif text-sm font-bold tracking-wide;
+  }
+  .livro-tabela tbody tr {
+    @apply border-b border-papel-linha;
+  }
+  .livro-tabela tbody tr:nth-child(even) {
+    @apply bg-papel-fundo;
+  }
+  .livro-tabela tbody tr:hover {
+    @apply bg-razao-50;
+  }
+  /* Números: mono tabular, sempre alinhados à direita. */
+  .livro-num {
+    @apply text-right font-mono tabular-nums;
+  }
+
+  /* ——— Deltas: nunca só por cor ——— */
+  /* Seta + número + palavra. Aumento = tijolo contido; redução/ganho = verde-razão. */
+  .delta-tijolo {
+    @apply font-semibold text-tijolo-700;
+  }
+  .delta-razao {
+    @apply font-semibold text-razao-700;
+  }
+  .delta-neutro {
+    @apply text-tinta-suave;
+  }
+
+  /* ——— Botões do livro-caixa ——— */
+  .btn-razao {
+    @apply rounded-lg bg-razao-900 px-4 py-2 text-sm font-semibold text-white hover:bg-razao-950 disabled:opacity-40;
+  }
+  .btn-contorno {
+    @apply rounded-lg border border-taupe-linha bg-papel-ficha px-4 py-2 text-sm font-semibold text-tinta hover:bg-papel-fundo disabled:opacity-40;
+  }
+  .btn-perigo-contorno {
+    @apply rounded-lg border border-tijolo-200 bg-papel-ficha px-4 py-2 text-sm font-semibold text-tijolo-700 hover:bg-tijolo-50 disabled:opacity-40;
+  }
+
+  /* ——— Campos de ficha ——— */
+  .campo {
+    @apply w-full rounded border border-taupe-linha bg-white px-2 py-1.5 text-sm text-tinta placeholder:text-taupe focus:border-razao-700;
+  }
+
+  /* ——— Avisos do livro-caixa ——— */
+  /* Nota de advertência fiscal: tijolo contido sobre papel rosado, nunca âmbar. */
+  .nota-aviso {
+    @apply rounded-lg border border-tijolo-200 bg-tijolo-50 px-4 py-3 text-sm font-semibold text-tijolo-800;
+  }
+  .nota-positiva {
+    @apply rounded-lg border border-razao-200 bg-razao-100 px-3 py-2 text-sm text-razao-900;
+  }
+  .nota-erro {
+    @apply rounded-lg border border-tijolo-200 bg-tijolo-50 px-3 py-2 text-sm text-tijolo-800;
+  }
+
+  /* Filete duplo de livro-caixa (cabeçalho / rodapé de seção). */
+  .filete-duplo {
+    border-bottom: 3px double #14532d;
+  }
 }
 
 @media print {

@@ -11,7 +11,7 @@ interface Props {
   onAdicionar: (item: CatalogItem) => void
 }
 
-const INPUT_CLS = 'w-full rounded border border-slate-300 px-2 py-1 text-sm'
+const INPUT_CLS = 'campo'
 
 export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: Props) {
   const [produto, setProduto] = useState('')
@@ -57,90 +57,98 @@ export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: 
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+    <section className="ficha">
       <div className="px-5 pt-5">
-        <h2 className="text-base font-bold text-navy-900">
+        <p className="ficha-rotulo">Ficha 04 — Livro-caixa</p>
+        <h2 className="ficha-titulo mt-1">
           Catálogo reprecificado — {ano} ({resultados.length} {resultados.length === 1 ? 'item' : 'itens'})
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-tinta-suave">
           O <strong>preço novo</strong> preserva a margem em R$ de hoje. O{' '}
           <strong>impacto de margem</strong> mostra o que acontece com a margem se o preço for mantido.
+          Valores em R$, alinhados à direita, como no livro-caixa.
         </p>
       </div>
 
       {resultados.length === 0 ? (
-        <p className="px-5 py-8 text-center text-sm text-slate-500">
+        <p className="px-5 py-8 text-center font-serif text-sm italic text-tinta-fraca">
           Nenhum item ainda. Importe um CSV ou adicione um item abaixo.
         </p>
       ) : (
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[860px] text-sm">
+          <table className="livro-tabela w-full min-w-[860px] text-sm">
             <thead>
-              <tr className="border-y border-slate-200 bg-slate-50 text-left text-slate-500">
-                <th className="px-4 py-2">Produto</th>
-                <th className="px-2 py-2">Preço atual</th>
-                <th className="px-2 py-2">Base líquida</th>
-                <th className="px-2 py-2">Imposto novo</th>
-                <th className="px-2 py-2">Preço novo {ano}</th>
-                <th className="px-2 py-2">Variação</th>
-                <th className="px-2 py-2">Margem hoje</th>
-                <th className="px-2 py-2">Margem se manter o preço</th>
-                <th className="px-2 py-2">Impacto</th>
-                <th className="px-2 py-2" aria-label="Ações" />
+              <tr>
+                <th>Produto</th>
+                <th className="text-right">Preço atual</th>
+                <th className="text-right">Base líquida</th>
+                <th className="text-right">Imposto novo</th>
+                <th className="text-right">Preço novo {ano}</th>
+                <th className="text-right">Variação</th>
+                <th className="text-right">Margem hoje</th>
+                <th className="text-right">Margem se manter o preço</th>
+                <th className="text-right">Impacto</th>
+                <th aria-label="Ações" />
               </tr>
             </thead>
             <tbody>
               {resultados.map((r) => (
-                <tr key={r.item.id} className="border-b border-slate-100">
-                  <td className="px-4 py-2">
-                    <span className="block font-semibold text-navy-900">{r.item.produto}</span>
-                    <span className="block text-xs text-slate-500">
+                <tr key={r.item.id}>
+                  <td className="px-3 py-2">
+                    <span className="block font-semibold text-tinta">{r.item.produto}</span>
+                    <span className="block text-xs text-tinta-fraca">
                       {REDUCOES[r.item.reducao].rotulo}
                       {r.item.ncmNbs ? ` · NCM/NBS ${r.item.ncmNbs}` : ''}
                       {r.item.cClassTrib ? ` · cClassTrib ${r.item.cClassTrib}` : ''}
                       {r.item.isPct > 0 ? ` · IS ${formatarPct(r.item.isPct)}` : ''}
                     </span>
                   </td>
-                  <td className="px-2 py-2">{formatarBRL(r.item.precoAtualCents)}</td>
-                  <td className="px-2 py-2">{formatarBRL(r.baseLiquidaCents)}</td>
-                  <td className="px-2 py-2">
+                  <td className="livro-num px-3 py-2">{formatarBRL(r.item.precoAtualCents)}</td>
+                  <td className="livro-num px-3 py-2">{formatarBRL(r.baseLiquidaCents)}</td>
+                  <td className="livro-num px-3 py-2">
                     {formatarBRL(r.impostoNovoCents + r.icmsIssRemanescenteCents)}
-                    <span className="block text-xs text-slate-500">
+                    <span className="block text-xs text-tinta-fraca">
                       alíquota efetiva {formatarPct(r.aliquotaEfetivaNovaPct)}
                     </span>
                   </td>
-                  <td className="px-2 py-2 font-bold text-navy-900">{formatarBRL(r.precoNovoCents)}</td>
-                  <td className="px-2 py-2">
-                    {r.variacaoPrecoPct === null
-                      ? '—'
-                      : `${r.variacaoPrecoPct > 0 ? '+' : ''}${formatarPct(r.variacaoPrecoPct)}`}
+                  <td className="livro-num px-3 py-2 font-serif text-base font-bold text-razao-900">
+                    {formatarBRL(r.precoNovoCents)}
                   </td>
-                  <td className="px-2 py-2">{r.margemAtualPct === null ? '—' : formatarPct(r.margemAtualPct)}</td>
-                  <td className="px-2 py-2">
-                    {r.margemSeManterPrecoPct === null ? '—' : formatarPct(r.margemSeManterPrecoPct)}
-                  </td>
-                  <td className="px-2 py-2">
-                    {r.impactoMargemPp === null ? (
-                      '—'
+                  <td className="livro-num px-3 py-2">
+                    {r.variacaoPrecoPct === null ? (
+                      <span className="delta-neutro">—</span>
+                    ) : r.variacaoPrecoPct > 0 ? (
+                      <span className="delta-tijolo">▲ +{formatarPct(r.variacaoPrecoPct)}</span>
+                    ) : r.variacaoPrecoPct < 0 ? (
+                      <span className="delta-razao">▼ {formatarPct(r.variacaoPrecoPct)}</span>
                     ) : (
-                      <span
-                        className={
-                          r.impactoMargemPp < 0
-                            ? 'font-semibold text-red-700'
-                            : r.impactoMargemPp > 0
-                              ? 'font-semibold text-teal-700'
-                              : 'text-slate-600'
-                        }
-                      >
-                        {formatarPp(r.impactoMargemPp)}
-                      </span>
+                      <span className="delta-neutro">— sem variação</span>
                     )}
                   </td>
-                  <td className="px-2 py-2">
+                  <td className="livro-num px-3 py-2">{r.margemAtualPct === null ? '—' : formatarPct(r.margemAtualPct)}</td>
+                  <td className="livro-num px-3 py-2">
+                    {r.margemSeManterPrecoPct === null ? '—' : formatarPct(r.margemSeManterPrecoPct)}
+                  </td>
+                  <td className="livro-num px-3 py-2">
+                    {r.impactoMargemPp === null ? (
+                      <span className="delta-neutro">—</span>
+                    ) : r.impactoMargemPp < 0 ? (
+                      <span className="delta-tijolo">
+                        ▼ {formatarPp(r.impactoMargemPp)} <span className="text-xs font-normal">· queda</span>
+                      </span>
+                    ) : r.impactoMargemPp > 0 ? (
+                      <span className="delta-razao">
+                        ▲ +{formatarPp(r.impactoMargemPp)} <span className="text-xs font-normal">· ganho</span>
+                      </span>
+                    ) : (
+                      <span className="delta-neutro">— sem variação</span>
+                    )}
+                  </td>
+                  <td className="px-3 py-2">
                     <button
                       type="button"
                       onClick={() => onRemover(r.item.id)}
-                      className="no-print rounded border border-red-200 px-2 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+                      className="btn-perigo-contorno no-print px-2 py-1 text-xs"
                       aria-label={`Remover ${r.item.produto}`}
                     >
                       Remover
@@ -153,30 +161,30 @@ export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: 
         </div>
       )}
 
-      <div className="no-print border-t border-slate-200 px-5 py-4">
-        <h3 className="text-sm font-bold text-navy-900">Adicionar item manualmente</h3>
+      <div className="no-print border-t border-papel-linha px-5 py-4">
+        <h3 className="font-serif text-sm font-bold text-razao-900">Adicionar item manualmente</h3>
         <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <label className="col-span-2 block text-xs font-semibold text-slate-600">
+          <label className="col-span-2 block text-xs font-semibold text-tinta-suave">
             Produto *
             <input value={produto} onChange={(e) => setProduto(e.target.value)} className={INPUT_CLS} placeholder="Arroz branco 5kg" />
           </label>
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-tinta-suave">
             Preço atual (R$) *
             <input value={preco} onChange={(e) => setPreco(e.target.value)} className={INPUT_CLS} placeholder="24,90" inputMode="decimal" />
           </label>
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-tinta-suave">
             Custo (R$, opcional)
             <input value={custo} onChange={(e) => setCusto(e.target.value)} className={INPUT_CLS} placeholder="14,00" inputMode="decimal" />
           </label>
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-tinta-suave">
             NCM/NBS
             <input value={ncmNbs} onChange={(e) => setNcmNbs(e.target.value)} className={INPUT_CLS} placeholder="1006.30.00" />
           </label>
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-tinta-suave">
             cClassTrib
             <input value={cClassTrib} onChange={(e) => setCClassTrib(e.target.value)} className={INPUT_CLS} placeholder="000001" />
           </label>
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-tinta-suave">
             Redução
             <select value={reducao} onChange={(e) => setReducao(e.target.value as Reducao)} className={INPUT_CLS}>
               <option value="nenhuma">Sem redução</option>
@@ -185,29 +193,25 @@ export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: 
               <option value="zero">Alíquota zero</option>
             </select>
           </label>
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-tinta-suave">
             IS (%) — 0 se não aplicável
             <input value={isPct} onChange={(e) => setIsPct(e.target.value)} className={INPUT_CLS} placeholder="0" inputMode="decimal" />
           </label>
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-tinta-suave">
             Federais antigos embutidos (%)
             <input value={federais} onChange={(e) => setFederais(e.target.value)} className={INPUT_CLS} placeholder="9,25" inputMode="decimal" />
           </label>
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-tinta-suave">
             ICMS/ISS embutido (%)
             <input value={icmsIss} onChange={(e) => setIcmsIss(e.target.value)} className={INPUT_CLS} placeholder="18" inputMode="decimal" />
           </label>
         </div>
         {erroForm && (
-          <p className="mt-2 text-sm text-red-700" role="alert">
+          <p className="mt-2 text-sm font-semibold text-tijolo-700" role="alert">
             {erroForm}
           </p>
         )}
-        <button
-          type="button"
-          onClick={adicionar}
-          className="mt-3 rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800"
-        >
+        <button type="button" onClick={adicionar} className="btn-razao mt-3">
           Adicionar item
         </button>
       </div>

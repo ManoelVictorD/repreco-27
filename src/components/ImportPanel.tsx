@@ -37,20 +37,20 @@ export default function ImportPanel({ onImportar }: Props) {
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-base font-bold text-navy-900">Importar catálogo (CSV)</h2>
-      <p className="mt-1 text-sm text-slate-600">
-        Colunas: <code className="rounded bg-slate-100 px-1">produto; preco; custo; ncm_nbs; cclasstrib; reducao; is; federais_antigos; icms_iss</code>.
-        A redução aceita <strong>zero</strong>, <strong>60</strong>, <strong>30</strong> ou vazio (sem redução).
+    <section className="ficha p-5">
+      <p className="ficha-rotulo">Ficha 03 — Entrada de dados</p>
+      <h2 className="ficha-titulo mt-1">Importar catálogo (CSV)</h2>
+      <p className="mt-1 text-sm text-tinta-suave">
+        Colunas:{' '}
+        <code className="rounded bg-papel-fundo px-1 font-mono">
+          produto; preco; custo; ncm_nbs; cclasstrib; reducao; is; federais_antigos; icms_iss
+        </code>
+        . A redução aceita <strong>zero</strong>, <strong>60</strong>, <strong>30</strong> ou vazio (sem redução).
         O arquivo nunca sai do navegador.
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          className="rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800"
-        >
+        <button type="button" onClick={() => inputRef.current?.click()} className="btn-razao">
           Escolher arquivo CSV
         </button>
         <input
@@ -64,23 +64,19 @@ export default function ImportPanel({ onImportar }: Props) {
             e.target.value = ''
           }}
         />
-        <button
-          type="button"
-          onClick={() => baixar('exemplo-catalogo.csv', CSV_EXEMPLO, 'text/csv;charset=utf-8')}
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-slate-50"
-        >
+        <button type="button" onClick={() => baixar('exemplo-catalogo.csv', CSV_EXEMPLO, 'text/csv;charset=utf-8')} className="btn-contorno">
           Baixar CSV de exemplo
         </button>
         <button
           type="button"
           onClick={() => processar(CSV_EXEMPLO)}
-          className="rounded-lg border border-teal-600 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50"
+          className="rounded-lg border border-razao-700 px-4 py-2 text-sm font-semibold text-razao-700 hover:bg-razao-50"
         >
           Carregar exemplo (5 itens)
         </button>
       </div>
 
-      <label className="mt-4 block text-sm font-semibold text-slate-700" htmlFor="colar-csv">
+      <label className="mt-4 block text-sm font-semibold text-tinta-suave" htmlFor="colar-csv">
         Ou cole o CSV aqui
       </label>
       <textarea
@@ -89,24 +85,19 @@ export default function ImportPanel({ onImportar }: Props) {
         value={textoColado}
         onChange={(e) => setTextoColado(e.target.value)}
         placeholder={'produto;preco;custo\nArroz branco 5kg;24,90;14,00'}
-        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm"
+        className="campo mt-1 font-mono"
       />
-      <button
-        type="button"
-        disabled={textoColado.trim() === ''}
-        onClick={() => processar(textoColado)}
-        className="mt-2 rounded-lg bg-teal2 px-4 py-2 text-sm font-bold text-navy-900 hover:brightness-95 disabled:opacity-40"
-      >
+      <button type="button" disabled={textoColado.trim() === ''} onClick={() => processar(textoColado)} className="btn-razao mt-2">
         Importar texto colado
       </button>
 
       {importados > 0 && (
-        <p className="mt-3 rounded-lg bg-teal-50 border border-teal-200 px-3 py-2 text-sm text-teal-900" role="status">
-          {importados} {importados === 1 ? 'item importado' : 'itens importados'}.
+        <p className="nota-positiva mt-3" role="status">
+          ✓ {importados} {importados === 1 ? 'item importado' : 'itens importados'}.
         </p>
       )}
       {erros.length > 0 && (
-        <div className="mt-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-900" role="alert">
+        <div className="nota-erro mt-3" role="alert">
           <p className="font-semibold">Algumas linhas não puderam ser importadas:</p>
           <ul className="mt-1 list-disc pl-5">
             {erros.map((e, i) => (
