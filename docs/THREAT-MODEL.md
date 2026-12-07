@@ -116,12 +116,14 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   - CIIBestPractices 0 — selo OpenSSF Best Practices não solicitado (P2, processo externo; avaliar depois).
   - PinnedDependencies 8 — `pip install semgrep` sem hash (o Scorecard exige hash); todas as Actions estão fixadas por SHA (A17). Melhoria P2: avaliar instalação do Semgrep com hash.
   - Vulnerabilities 6 — 4 advisories MEDIUM abertos (glob, minimatch), documentados no item 6 acima; sobe quando os majors transitórios forem avaliados.
-- **SBOM (A25):** sem releases no GitHub — o deploy é o build do Pages
-  a partir do lockfile versionado, que lista todas as dependências com
-  versão e hash de integridade (é o inventário de componentes do artefato
-  publicado). Sem artefato de release para anexar SBOM; motivo registrado.
-- **Plano de incidente (A26):** ver `SECURITY.md`, seção "Resposta a
-  incidente" (quem, conter, prazo, comunicar, registrar).
+- **SBOM (A25):** desde 2026-12-07 o CI tem o job `sbom` (CycloneDX,
+  artefato `sbom-cyclonedx`, retenção de 90 dias) a cada push/PR no
+  `main`. Sem releases no GitHub — o deploy é o build do Pages a
+  partir do lockfile versionado. O SBOM do artefato publicado é o do
+  job de CI, não um anexo de release.
+- **Plano de incidente (A26):** `docs/INCIDENT-RESPONSE.md` (criado em
+  2026-12-07, correção da auditoria baseline v2.3). A seção "Resposta a
+  incidente" do `SECURITY.md` continua existindo.
 - **Domínio (A27):** N/A — o projeto não tem domínio próprio (publicado
   no subdomínio padrão do GitHub Pages).
 - **Monitoramento (A28):** workflow `.github/workflows/uptime.yml`
@@ -133,3 +135,26 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   (continuam `disabled`) — não há padrão customizado definido, então não
   há o que verificar; reavaliar via interface do GitHub se um padrão
   customizado for criado.
+
+## Correções 2026-12-07 (auditoria baseline v2.3)
+
+- **A34 (`actions.lock`):** lockfile gerado + job `lockfile` no CI
+  (`gh actions-lock --verify`).
+- **A21 (teste adversário):** `docs/TESTE-ADVERSARIO.md` + suíte
+  `tests/adversario.test.ts` (13 vetores). Achado e correção: redução
+  pela cadeia de protótipo (`__proto__`/`constructor`) virava NaN
+  silencioso — guarda por propriedade própria em `src/lib/calc.ts`.
+- **CI no main:** o CI do `main` estava verde; as 4 falhas de 06/12
+  21:07 eram runs de PRs do Dependabot (majors com breaking change),
+  não do `main`. Causas com evidência de log: TypeScript 7.0.2
+  (`TS2882` — faltava `src/vite-env.d.ts`, criado); React 19
+  (ERESOLVE `@types/react-dom` 18 × `@types/react` 19); Tailwind 4
+  (exige `@tailwindcss/postcss`). Os PRs de React e Tailwind seguem
+  abertos como migração planejada.
+- **zizmor:** `zizmor .github/workflows/` limpo em 2026-12-07 (job
+  `zizmor` no CI); corrigidos `artipacked` (`persist-credentials: false`
+  em todos os checkouts) e `excessive-permissions` do `pages.yml`
+  (escritas movidas para o job `deploy`).
+- **Dependabot (3 MEDIUM, glob/minimatch):** cobertos pela exceção do
+  item 6 acima — verificada contra os alertas abertos #4, #6 e #7 em
+  2026-12-07 (mesmos pacotes e GHSAs); sem mudança.

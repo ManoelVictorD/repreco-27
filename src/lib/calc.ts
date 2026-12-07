@@ -93,7 +93,14 @@ export function validarItem(item: CatalogItem): void {
   validarPct(item.isPct, `IS de "${item.produto}"`)
   validarPct(item.federaisAntigosPct, `Tributos federais antigos de "${item.produto}"`)
   validarPct(item.icmsIssPct, `ICMS/ISS embutido de "${item.produto}"`)
-  if (!(item.reducao in REDUCOES)) throw new Error(`Redução inválida em "${item.produto}": ${item.reducao}.`)
+  // Checagem por propriedade PRÓPRIA, nunca por `in` nem por acesso
+  // direto: `"__proto__" in REDUCOES` é true pela cadeia de protótipo e
+  // `REDUCOES["__proto__"]` devolve `Object.prototype` (não undefined) —
+  // sem este guarda, `.fator` seria undefined e a conta inteira viraria
+  // NaN silencioso (achado do teste adversário de 2026-12-07, vetor 9).
+  if (!Object.prototype.hasOwnProperty.call(REDUCOES, item.reducao)) {
+    throw new Error(`Redução inválida em "${item.produto}": ${item.reducao}.`)
+  }
 }
 
 /** Base líquida: preço atual sem os tributos antigos embutidos. */
@@ -106,7 +113,13 @@ export function baseLiquidaCents(item: CatalogItem): number {
 /** Alíquota efetiva nova (CBS + IBS com redução, mais IS sem redução). */
 export function aliquotaEfetivaNovaPct(rates: AnoRates, reducao: Reducao, isPct: number): number {
   validarPct(isPct, 'IS')
-  const fator = REDUCOES[reducao].fator
+  // Mesmo guarda do validarItem (defesa em profundidade): sem ele,
+  // REDUCOES["__proto__"].fator é undefined e a alíquota vira NaN.
+  if (!Object.prototype.hasOwnProperty.call(REDUCOES, reducao)) {
+    throw new Error(`Redução inválida: ${reducao}.`)
+  }
+  const red = REDUCOES[reducao]
+  const fator = red.fator
   return arredondar2((rates.cbsPct + rates.ibsPct) * fator + isPct)
 }
 
