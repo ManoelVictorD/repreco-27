@@ -19,10 +19,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Node 20
+      - name: Setup Node.js 24.22.3
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: '24.22.3'
           cache: npm
 
       - name: Instalar dependências
@@ -65,7 +65,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Instalar Semgrep
-        run: pipx install semgrep==1.188.0 || pip install --break-system-packages semgrep==1.188.0
+        # Só pipx, sem fallback para `pip install`: o fallback instalava o
+        # semgrep sem pin por hash e mantinha aberto o alerta
+        # PinnedDependencies do Scorecard. O pipx já vem pré-instalado no
+        # runner ubuntu-latest; se ele faltar, o passo falha de forma
+        # visível (nunca instala por um caminho sem pin).
+        run: pipx install semgrep==1.188.0
       - name: Semgrep — varredura SAST (ERROR bloqueia)
         run: semgrep scan --config auto --severity ERROR --error --sarif --output semgrep.sarif --exclude node_modules --exclude dist --exclude package-lock.json --exclude target --exclude .pio --exclude coverage
       - name: Enviar SARIF ao code scanning
@@ -136,10 +141,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Node.js 22
+      - name: Setup Node.js 24.22.3
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: '24.22.3'
           cache: npm
 
       - name: Instalar dependências
@@ -173,6 +178,48 @@ jobs:
         run: gh actions-lock --verify
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  console:
+    name: Console silencioso (A39)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24.22.3
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          cache: npm
+
+      - name: Instalar dependências (npm)
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # A39 — o console tem que estar TOTALMENTE silencioso (zero
+      # mensagens de qualquer nível). O script sobe o site construído e
+      # o abre no Chrome pré-instalado do runner, pilotado via CDP com
+      # o WebSocket nativo do Node 24 (scripts/console-check.mjs) — SEM
+      # dependência nova: o `npm install playwright` travou o
+      # sankey-vivo num check de segurança do sistema (08/12/2026), por
+      # isso a rota é o navegador do runner. Sem Chrome pré-instalado o
+      # script aborta com exit 2 e mensagem clara (nada é instalado).
+      # O preview liga em 127.0.0.1 explícito: o padrão `localhost` do
+      # Vite pode ligar só no IPv6 e o curl em 127.0.0.1 falha.
+      - name: Console silencioso (A39)
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/repreco-27-preview.log 2>&1 &
+          PREVIEW_PID=$!
+          trap 'kill $PREVIEW_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:4173/repreco-27/ && break
+            sleep 1
+          done
+          curl -fsS -o /dev/null http://127.0.0.1:4173/repreco-27/
+          node scripts/console-check.mjs --url http://127.0.0.1:4173/repreco-27/
 
   zizmor:
     name: Zizmor (auditoria dos workflows)
