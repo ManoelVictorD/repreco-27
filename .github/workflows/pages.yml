@@ -44,6 +44,10 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
+          # A50 (Correcao 4): o upload-pages-artifact v4/v5 exclui arquivos
+          # ocultos por padrao (include-hidden-files: false); sem esta
+          # linha o .well-known/security.txt some do artefato do Pages.
+          include-hidden-files: true
 
   deploy:
     name: deploy
