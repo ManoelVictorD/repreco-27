@@ -158,3 +158,8 @@ ressalva documentada abaixo; o restante passa sem ressalva.
 - **Dependabot (3 MEDIUM, glob/minimatch):** cobertos pela exceção do
   item 6 acima — verificada contra os alertas abertos #4, #6 e #7 em
   2026-12-07 (mesmos pacotes e GHSAs); sem mudança.
+
+## Canary token — tripwire de detecção (A49, plantada 11/12/2026)
+
+- **URL:** https://canarytokens.com/static/tags/jdnsre342xss7v0s46yysg9z5/post.jsp (tipo URL, nunca credencial)
+- **Alerta:** victorduarterabelo@gmail.com — se a URL for acessada, um alerta vai para o e-mail de monitoramento.

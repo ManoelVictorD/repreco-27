@@ -85,6 +85,8 @@ React 18 + Vite 5 + TypeScript + Tailwind CSS + Dexie (IndexedDB) + vite-plugin-
 - **Dinheiro em centavos inteiros** — sem erro de float em valores.
 - **Validação de entradas** em todas as bordas (CSV, formulário, alíquotas editáveis); linhas inválidas são rejeitadas com motivo, sem quebrar a importação.
 - **CI:** lint de tipos, testes, build, Gitleaks (histórico completo) e Dependabot. Veja [`SECURITY.md`](SECURITY.md).
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/static/tags/jdnsre342xss7v0s46yysg9z5/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
 
 ## Próximos passos / Roadmap
 
