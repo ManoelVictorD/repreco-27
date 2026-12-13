@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { reprecificar, resumir, type CatalogItem } from './lib/calc'
+import { MAX_ITENS_CATALOGO, mesclarItens, reprecificar, resumir, type CatalogItem } from './lib/calc'
 import { aliquotasPadrao, linhaDoTempo, ratesDoAno, validarAliquotas, ANOS, type AliquotasData, type Ano } from './lib/rates'
 import { CSV_EXEMPLO, exportarCsv, parseCsvCatalogo } from './lib/csv'
 import { formatarBRL, formatarPct, formatarPp } from './lib/format'
@@ -210,7 +210,11 @@ export default function App() {
 
         <div className="no-print">
           <ImportPanel
-            onImportar={(novos) => setItens((atuais) => [...atuais, ...novos.filter((n) => !atuais.some((a) => a.id === n.id))])}
+            onImportar={(novos) => {
+              const mescla = mesclarItens(itens, novos)
+              setItens(mescla.itens)
+              return mescla
+            }}
           />
         </div>
 
@@ -218,7 +222,7 @@ export default function App() {
           resultados={resultados}
           ano={ano}
           onRemover={(id) => setItens((atuais) => atuais.filter((it) => it.id !== id))}
-          onAdicionar={(item) => setItens((atuais) => [...atuais, item])}
+          onAdicionar={(item) => setItens((atuais) => (atuais.length >= MAX_ITENS_CATALOGO ? atuais : [...atuais, item]))}
         />
 
         <div className="no-print flex flex-wrap gap-2">

@@ -130,8 +130,17 @@ export function novoId(): string {
 }
 
 export const MAX_LINHAS_CSV = 5000
+/** Teto do texto CSV (arquivo ou colado): 2 MB, conferido ANTES do split. */
+export const MAX_TEXTO_CSV = 2 * 1024 * 1024
 
 export function parseCsvCatalogo(texto: string): ResultadoImportacao {
+  if (texto.length > MAX_TEXTO_CSV) {
+    return {
+      itens: [],
+      erros: [{ linha: 0, motivo: `Texto muito grande (limite de ${MAX_TEXTO_CSV / (1024 * 1024)} MB). Divida o catálogo em partes.` }],
+      totalLinhas: 0,
+    }
+  }
   const semBom = texto.replace(/^\uFEFF/, '')
   const linhas = semBom.split(/\r\n|\r|\n/).filter((l) => l.trim() !== '')
   if (linhas.length === 0) return { itens: [], erros: [], totalLinhas: 0 }

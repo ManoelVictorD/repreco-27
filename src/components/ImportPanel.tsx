@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
-import { CSV_EXEMPLO, parseCsvCatalogo, type LinhaErro } from '../lib/csv'
+import { CSV_EXEMPLO, MAX_TEXTO_CSV, parseCsvCatalogo, type LinhaErro } from '../lib/csv'
+import { MAX_ITENS_CATALOGO } from '../lib/calc'
 import type { CatalogItem } from '../lib/calc'
 
 interface Props {
-  onImportar: (itens: CatalogItem[]) => void
+  onImportar: (itens: CatalogItem[]) => { aceitos: number; recusadosPorTeto: number }
 }
 
 function baixar(nome: string, conteudo: string, tipo: string) {
@@ -24,9 +25,20 @@ export default function ImportPanel({ onImportar }: Props) {
 
   const processar = (texto: string) => {
     const r = parseCsvCatalogo(texto)
-    setErros(r.erros)
-    setImportados(r.itens.length)
-    if (r.itens.length > 0) onImportar(r.itens)
+    const erros = [...r.erros]
+    let aceitos = 0
+    if (r.itens.length > 0) {
+      const mescla = onImportar(r.itens)
+      aceitos = mescla.aceitos
+      if (mescla.recusadosPorTeto > 0) {
+        erros.push({
+          linha: 0,
+          motivo: `Catálogo no teto de ${MAX_ITENS_CATALOGO} itens: ${mescla.recusadosPorTeto} ${mescla.recusadosPorTeto === 1 ? 'item ficou' : 'itens ficaram'} de fora. Limpe o catálogo ou remova itens para importar mais.`,
+        })
+      }
+    }
+    setErros(erros)
+    setImportados(aceitos)
   }
 
   const lerArquivo = (arquivo: File) => {
@@ -87,6 +99,7 @@ export default function ImportPanel({ onImportar }: Props) {
       <textarea
         id="colar-csv"
         rows={4}
+        maxLength={MAX_TEXTO_CSV}
         value={textoColado}
         onChange={(e) => setTextoColado(e.target.value)}
         placeholder={'produto;preco;custo\nArroz branco 5kg;24,90;14,00'}
