@@ -5,7 +5,7 @@
 # relatório JSON e falha se houver HIGH. MEDIUM/LOW ficam registrados no
 # relatório (artefato zap-baseline-report), sem falhar o build.
 # Nota Pages (A7): o GitHub Pages não permite headers de segurança — a
-# compensação é CSP via <meta>, SRI e frame-buster. Findings de header
+# compensação é CSP via <meta> e frame-buster (public/frame-buster.js). Findings de header
 # ausente (ex.: 10038, 10020, 10021) aparecem como MEDIUM/LOW e NÃO falham
 # o job por isso. HIGH sem correção só com registro no THREAT-MODEL + plano.
 name: ZAP DAST (baseline)

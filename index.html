@@ -24,6 +24,10 @@
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Frame-buster (A7): Pages não permite frame-ancestors em header e a
+         diretiva na meta é ignorada — a proteção contra clickjacking é
+         este script clássico no head, antes de renderizar. -->
+    <script src="frame-buster.js"></script>
     <title>repreco-27 — Reprecificação para a reforma tributária</title>
   </head>
   <body>

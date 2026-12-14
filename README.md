@@ -31,7 +31,7 @@ Emissão de NF-e e integração contábil. Veja o roadmap em [`docs/architecture
 ```bash
 git clone https://github.com/ManoelVictorD/repreco-27.git
 cd repreco-27
-npm install
+npm ci
 npm test        # testes (Vitest)
 npm run dev     # http://localhost:5173
 npm run build   # build de produção em dist/
@@ -104,3 +104,6 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 ## Licença
 
 MIT — veja [`LICENSE`](LICENSE).
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

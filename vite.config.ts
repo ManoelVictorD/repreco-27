@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'frame-buster.js'],
       manifest: {
         name: 'repreco-27 — Reprecificação para a reforma tributária',
         short_name: 'repreco-27',
