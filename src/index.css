@@ -110,3 +110,11 @@ body {
     display: block !important;
   }
 }
+
+/* Personalidade onda 3 (16/12/2026): etiqueta nova — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(#be123c22 1.2px,transparent 1.3px);background-size:20px 20px}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:10px}
+button,.botao{border-radius:10px}
+header{border-bottom:4px solid #be123c}
+table{display:block;max-width:100%;overflow-x:auto}
