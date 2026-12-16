@@ -33,10 +33,14 @@ jobs:
         run: npm run typecheck
 
       - name: Testes
-        run: npm test
+        run: npm run test:coverage
 
       - name: Build
         run: npm run build
+      - name: Elevação — mutação dirigida
+        run: npm run mutation
+      - name: Elevação — orçamento de performance
+        run: npm run perf-budget
 
       - name: Auditoria de dependências (npm audit)
         run: npm audit --audit-level=high

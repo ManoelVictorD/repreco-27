@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -29,4 +29,13 @@ export default defineConfig({
       },
     }),
   ],
+  test: {
+    coverage: {
+      provider: 'v8',
+      reporter: ['text-summary'],
+      // Elevação onda 2 (16/12/2026): medido 95,9/93,7/98,1/96,9 —
+      // threshold bloqueante logo abaixo (ratchet).
+      thresholds: { statements: 93, branches: 90, functions: 95, lines: 94 },
+    },
+  },
 })

@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`elevação onda 2 > snapshot determinístico do cálculo 2027 1`] = `11.3`;
+
+exports[`elevação onda 2 > snapshot determinístico do cálculo 2027 2`] = `10162`;
