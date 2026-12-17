@@ -26,7 +26,7 @@ export default {
         tinta: {
           DEFAULT: '#1C1917',
           suave: '#57534E',
-          fraca: '#78716C',
+          fraca: '#6B6660',
         },
         taupe: {
           DEFAULT: '#A8A29E',

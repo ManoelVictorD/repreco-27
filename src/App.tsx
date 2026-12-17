@@ -51,6 +51,7 @@ export default function App() {
   const [itens, setItens] = useState<CatalogItem[]>([])
   const [aliquotas, setAliquotas] = useState<AliquotasData>(() => aliquotasPadrao())
   const [carregado, setCarregado] = useState(false)
+  const [erroCarga, setErroCarga] = useState('')
 
   useEffect(() => {
     let ativo = true
@@ -69,6 +70,7 @@ export default function App() {
           }
         }
       } catch {
+        setErroCarga('Erro ao carregar o catálogo salvo neste navegador. Mostrando o catálogo de exemplo — importe seu CSV para continuar.')
         setItens(parseCsvCatalogo(CSV_EXEMPLO).itens)
       } finally {
         if (ativo) setCarregado(true)
@@ -135,7 +137,16 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
+      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6" aria-busy={!carregado}>
+        {!carregado && (
+          <p className="ficha p-4 font-semibold" role="status" aria-live="polite">Carregando seu catálogo salvo neste navegador…</p>
+        )}
+        {erroCarga && (
+          <p className="nota-erro p-4" role="alert">{erroCarga}</p>
+        )}
+        {carregado && itens.length === 0 && (
+          <p className="ficha p-4" role="status">Nenhum item no catálogo ainda. Importe o CSV ou restaure o exemplo para reprecificar.</p>
+        )}
         {/* Seletor de ano */}
         <section className="ficha no-print p-5">
           <p className="ficha-rotulo">Ficha 01 — Exercício</p>
