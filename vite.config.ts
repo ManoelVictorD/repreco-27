@@ -35,6 +35,10 @@ export default defineConfig({
       reporter: ['text-summary'],
       // Elevação onda 2 (16/12/2026): medido 95,9/93,7/98,1/96,9 —
       // threshold bloqueante logo abaixo (ratchet).
+      // Fechamento 17/12/2026: escopo explícito no núcleo de cálculo
+      // (src/lib), como nos irmãos; a UI é coberta pelo gate visual +
+      // teste de estados, não pela cobertura de linha do núcleo.
+      include: ['src/lib/**'],
       thresholds: { statements: 93, branches: 90, functions: 95, lines: 94 },
     },
   },
