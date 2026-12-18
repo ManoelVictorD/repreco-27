@@ -52,7 +52,7 @@ Correção A65 (auditoria quíntupla 15/12/2026): rebaixadas de evidência/N/A p
 
 Correção A65 complementar (15/12/2026): Visual/regressão também rebaixada(s) para GAP nomeado (dono Pôti, prazo 2026-12-21).
 
-| _secao | evidência | 
+| _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
 
 Coverage v8 threshold (medido 95,9/93,7/98,1/96,9; travado 93/90/95/94). Frescor: `atualizadoEm` das alíquotas com validade de 90 dias + workflow agendado; o aviso interno registrava decisão do Senado até 15/12/2026 sobre a CBS de referência — a revisão do número oficial é o próximo passo nomeado, o mecanismo agora cobra. innerHTML: ausente (React). Monolito: App.tsx 294 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.

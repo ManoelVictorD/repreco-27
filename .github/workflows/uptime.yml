@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: '0 10 * * *' # diário, 07:00 BRT
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

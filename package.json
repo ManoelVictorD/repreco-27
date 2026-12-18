@@ -45,7 +45,9 @@
     "mutation": "node scripts/mutation-check.mjs",
     "test:coverage": "vitest run --coverage",
     "check-frescor": "node scripts/check-frescor.mjs",
-    "visual-check": "node scripts/visual-check.mjs"
+    "visual-check": "node scripts/visual-check.mjs",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "type": "module",
   "version": "1.0.0",
