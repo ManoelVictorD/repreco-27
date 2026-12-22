@@ -18,7 +18,7 @@
     "fake-indexeddb": "6.2.5",
     "fast-check": "^4.11.0",
     "jsdom": "27.4.0",
-    "playwright-core": "1.55.0",
+    "playwright-core": "1.66.0",
     "pngjs": "7.0.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^4.3.5",
