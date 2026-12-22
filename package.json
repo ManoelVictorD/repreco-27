@@ -7,7 +7,7 @@
   "description": "Reprecifique o catálogo inteiro para a reforma tributária (2027–2033) — preço novo por item com margem preservada, ano a ano, offline.",
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@testing-library/react": "16.3.0",
+    "@testing-library/react": "16.3.3",
     "@types/node": "24.10.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
