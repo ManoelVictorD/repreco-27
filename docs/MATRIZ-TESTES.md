@@ -48,6 +48,10 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 
+GAPs abertos nesta data: nenhum (resolucao ESP-14 2026-12-23, tabela vigente com evidencia e testes executando no CI).
+
+## Correções A65 15/12/2026 (histórico superado)
+
 Correção A65 (auditoria quíntupla 15/12/2026): rebaixadas de evidência/N/A para GAP nomeado (dono Pôti, prazo 2026-12-21) por falta de artefato localizável: Acessibilidade, Performance, Compatibilidade. GAP não é conformidade.
 
 Correção A65 complementar (15/12/2026): Visual/regressão também rebaixada(s) para GAP nomeado (dono Pôti, prazo 2026-12-21).
@@ -71,3 +75,7 @@ Linhas GAP fechadas nesta passada: 10 (8 com teste novo executando no CI, 1 com 
 ## Conferência ESP-14 visual, 2026-12-22
 
 Conferência no remoto nesta data: o job `visual-gate` existe em `.github/workflows/ci.yml`, executa `node scripts/visual-check.mjs` e compara screenshot com baseline PNG versionada (`tests/visual/baselines/desktop-1440.png`, `tests/visual/baselines/tablet-768.png` e `tests/visual/baselines/mobile-390.png`), com teto de diff de 2% e reprovação acima do teto. O check "Gate visual integral (axe, console zero, regressão 3 viewports)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.
+
+## Resolução ESP-14 2026-12-23
+
+Linhas GAP fechadas nesta passada: o histórico A65 de 15/12/2026 e as elevações de 16/12/2026 acima, superados pela tabela vigente, sem linha em estado de lacuna. Evidência executável: `tests/esp14-qa.test.ts` (carga, estresse, soak, spike, compatibilidade, dispositivo, migração e i18n), axe e regressão visual no CI (acessibilidade, performance e visual), `tests/adversario.test.ts` com ZAP DAST (pentest) e o gate `tests/esp16-2026-12-23.test.ts` desta resolução, todos na suíte que o CI executa a cada push.
