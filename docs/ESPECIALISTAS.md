@@ -44,3 +44,7 @@ seria NÃO PASSA do próprio especialista.
 - N/A por superfície inexistente nomeada: authelia: PWA local sem conta; turf: sem mapa; kyverno/grype: sem container; tradingview: sem série densa.
 - Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) NÃO é referência aprovada e não foi usada.
 - Testes antecipatórios inseridos: metamórfico (preço novo monotônico), golden (reais→centavos), estados com IndexedDB mockado (suíte do repo).
+
+## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
+
+ESP-20 PASSA em 2026-12-23: runbook generico de 4 itens substituido por roteiro especifico do repreco-27, com sintomas de calculo, CSV e aliquotas, comandos reais do package.json (check-frescor, perf-budget, a11y-check), mitigacao sem apagar o IndexedDB do usuario, rollback do Pages e limiar de 1% do docs/SLO.md. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
