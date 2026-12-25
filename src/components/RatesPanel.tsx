@@ -29,14 +29,14 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
         aria-expanded={aberto}
       >
         <span>
-          <span className="ficha-rotulo">Ficha 02 — Alíquotas</span>
+          <span className="ficha-rotulo">Ficha 02, Alíquotas</span>
           <span className="mt-1 block font-serif text-lg font-bold text-razao-900">
-            Alíquotas — dados versionados (v{dados.versao}, atualizados em {dados.atualizadoEm})
+            Alíquotas, dados versionados (v{dados.versao}, atualizados em {dados.atualizadoEm})
           </span>
           <span className="block text-sm text-tinta-suave">
-            CBS de referência {formatarPct(dados.cbsReferenciaPct)} · IBS 2027–2028{' '}
+            CBS de referência {formatarPct(dados.cbsReferenciaPct)} · IBS 2027 a 2028{' '}
             {formatarPct(dados.ibs2027_2028Pct)} · IBS pleno {formatarPct(dados.ibsPlenoEstimativaPct)}{' '}
-            (estimativa — não é número oficial). Toque para ver e editar ano a ano.
+            (estimativa, não é número oficial). Toque para ver e editar ano a ano.
           </span>
         </span>
         <span className="ml-4 rounded-full bg-razao-100 px-3 py-1 text-sm font-semibold text-razao-800">
@@ -47,7 +47,7 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
       {aberto && (
         <div className="border-t border-papel-linha px-5 py-4">
           <div className="nota-aviso">
-            <p className="font-bold">Atenção — leia antes de confiar nos números</p>
+            <p className="font-bold">Atenção, leia antes de confiar nos números</p>
             <ul className="mt-1 list-disc pl-5 space-y-1 font-normal">
               <li>{dados.avisos.cbsReferencia}</li>
               <li>{dados.avisos.ibsPleno}</li>
@@ -122,7 +122,7 @@ export default function RatesPanel({ dados, onChange, onRestaurar }: Props) {
           <p className="mt-3 text-xs text-tinta-fraca">
             Os valores acima são os dados de trabalho do simulador. Eles ficam salvos só no seu
             navegador e podem ser restaurados a qualquer momento. Fonte dos dados:{' '}
-            {dados.fontes.slice(0, 2).join(' · ')} — lista completa no README.
+            {dados.fontes.slice(0, 2).join(' · ')}, lista completa no README.
           </p>
           <button type="button" onClick={onRestaurar} className="btn-contorno mt-3">
             Restaurar alíquotas-padrão

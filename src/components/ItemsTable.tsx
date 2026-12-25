@@ -59,9 +59,9 @@ export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: 
   return (
     <section className="ficha">
       <div className="px-5 pt-5">
-        <p className="ficha-rotulo">Ficha 04 — Livro-caixa</p>
+        <p className="ficha-rotulo">Ficha 04, Livro-caixa</p>
         <h2 className="ficha-titulo mt-1">
-          Catálogo reprecificado — {ano} ({resultados.length} {resultados.length === 1 ? 'item' : 'itens'})
+          Catálogo reprecificado: {ano} ({resultados.length} {resultados.length === 1 ? 'item' : 'itens'})
         </h2>
         <p className="mt-1 text-sm text-tinta-suave">
           O <strong>preço novo</strong> preserva a margem em R$ de hoje. O{' '}
@@ -116,22 +116,22 @@ export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: 
                   </td>
                   <td className="livro-num px-3 py-2">
                     {r.variacaoPrecoPct === null ? (
-                      <span className="delta-neutro">—</span>
+                      <span className="delta-neutro">-</span>
                     ) : r.variacaoPrecoPct > 0 ? (
                       <span className="delta-tijolo">▲ +{formatarPct(r.variacaoPrecoPct)}</span>
                     ) : r.variacaoPrecoPct < 0 ? (
                       <span className="delta-razao">▼ {formatarPct(r.variacaoPrecoPct)}</span>
                     ) : (
-                      <span className="delta-neutro">— sem variação</span>
+                      <span className="delta-neutro">, sem variação</span>
                     )}
                   </td>
-                  <td className="livro-num px-3 py-2">{r.margemAtualPct === null ? '—' : formatarPct(r.margemAtualPct)}</td>
+                  <td className="livro-num px-3 py-2">{r.margemAtualPct === null ? '-' : formatarPct(r.margemAtualPct)}</td>
                   <td className="livro-num px-3 py-2">
-                    {r.margemSeManterPrecoPct === null ? '—' : formatarPct(r.margemSeManterPrecoPct)}
+                    {r.margemSeManterPrecoPct === null ? '-' : formatarPct(r.margemSeManterPrecoPct)}
                   </td>
                   <td className="livro-num px-3 py-2">
                     {r.impactoMargemPp === null ? (
-                      <span className="delta-neutro">—</span>
+                      <span className="delta-neutro">-</span>
                     ) : r.impactoMargemPp < 0 ? (
                       <span className="delta-tijolo">
                         ▼ {formatarPp(r.impactoMargemPp)} <span className="text-xs font-normal">· queda</span>
@@ -141,7 +141,7 @@ export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: 
                         ▲ {formatarPp(r.impactoMargemPp)} <span className="text-xs font-normal">· ganho</span>
                       </span>
                     ) : (
-                      <span className="delta-neutro">— sem variação</span>
+                      <span className="delta-neutro">, sem variação</span>
                     )}
                   </td>
                   <td className="px-3 py-2">
@@ -194,7 +194,7 @@ export default function ItemsTable({ resultados, ano, onRemover, onAdicionar }: 
             </select>
           </label>
           <label className="block text-xs font-semibold text-tinta-suave">
-            IS (%) — 0 se não aplicável
+            IS (%), 0 se não aplicável
             <input value={isPct} onChange={(e) => setIsPct(e.target.value)} className={INPUT_CLS} placeholder="0" inputMode="decimal" />
           </label>
           <label className="block text-xs font-semibold text-tinta-suave">

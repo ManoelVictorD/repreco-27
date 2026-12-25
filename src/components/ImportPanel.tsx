@@ -55,7 +55,7 @@ export default function ImportPanel({ onImportar }: Props) {
 
   return (
     <section className="ficha p-5">
-      <p className="ficha-rotulo">Ficha 03 — Entrada de dados</p>
+      <p className="ficha-rotulo">Ficha 03, Entrada de dados</p>
       <h2 className="ficha-titulo mt-1">Importar catálogo (CSV)</h2>
       <p className="mt-1 text-sm text-tinta-suave">
         Colunas:{' '}

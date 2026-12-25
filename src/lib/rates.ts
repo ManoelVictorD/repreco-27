@@ -55,7 +55,7 @@ function pct(valor: unknown, campo: string): number {
 function fator(valor: unknown, campo: string): number {
   // Fator é fração (0–1), nunca percentual: 90 aqui seria 9000% do ICMS/ISS.
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < 0 || valor > 1) {
-    throw new Error(`Alíquota inválida em ${campo}: fator fora de 0–1 (${String(valor)}).`)
+    throw new Error(`Alíquota inválida em ${campo}: fator fora de 0 a 1 (${String(valor)}).`)
   }
   return valor
 }

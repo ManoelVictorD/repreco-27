@@ -15,7 +15,7 @@ import ImportPanel from './components/ImportPanel'
 import ItemsTable from './components/ItemsTable'
 
 const AVISO_CONTADOR =
-  'Simulador informativo — não é consultoria tributária. Confirme com o seu contador antes de mudar qualquer preço.'
+  'Simulador informativo, não é consultoria tributária. Confirme com o seu contador antes de mudar qualquer preço.'
 
 function baixar(nome: string, conteudo: string, tipo: string) {
   const blob = new Blob([conteudo], { type: tipo })
@@ -29,7 +29,7 @@ function baixar(nome: string, conteudo: string, tipo: string) {
 
 /** Delta com seta + número + palavra — nunca só por cor. */
 function Delta({ valor, unidade }: { valor: number | null; unidade: 'pct' | 'pp' }) {
-  if (valor === null) return <span className="delta-neutro">—</span>
+  if (valor === null) return <span className="delta-neutro">-</span>
   const texto = unidade === 'pct' ? formatarPct(valor) : formatarPp(valor)
   if (valor > 0)
     return (
@@ -43,7 +43,7 @@ function Delta({ valor, unidade }: { valor: number | null; unidade: 'pct' | 'pp'
         ▼ {texto} <span className="text-xs font-normal">· redução</span>
       </span>
     )
-  return <span className="delta-neutro">— sem variação</span>
+  return <span className="delta-neutro">, sem variação</span>
 }
 
 export default function App() {
@@ -70,7 +70,7 @@ export default function App() {
           }
         }
       } catch {
-        setErroCarga('Erro ao carregar o catálogo salvo neste navegador. Mostrando o catálogo de exemplo — importe seu CSV para continuar.')
+        setErroCarga('Erro ao carregar o catálogo salvo neste navegador. Mostrando o catálogo de exemplo, importe seu CSV para continuar.')
         setItens(parseCsvCatalogo(CSV_EXEMPLO).itens)
       } finally {
         if (ativo) setCarregado(true)
@@ -121,7 +121,7 @@ export default function App() {
       <header className="bg-razao-950 text-papel-fundo">
         <div className="mx-auto max-w-6xl px-4 py-8">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-razao-200">
-            Livro-caixa · Reforma tributária · 2027–2033
+            Livro-caixa · Reforma tributária · 2027 a 2033
           </p>
           <h1 className="filete-duplo mt-2 pb-3 font-serif text-4xl font-bold leading-tight md:text-5xl">
             repreco-27
@@ -129,7 +129,7 @@ export default function App() {
           <p className="mt-4 max-w-2xl text-papel-linha">
             Reprecifique o catálogo inteiro para o novo modelo: a CBS é calculada por fora do preço, os
             tributos antigos somem e a margem muda item a item, ano a ano. Importe o CSV, escolha o ano e
-            veja o preço novo com a margem preservada — tudo offline, nada sai do navegador.
+            veja o preço novo com a margem preservada, tudo offline, nada sai do navegador.
           </p>
           <p className="mt-4 inline-block rounded-lg border border-tijolo-200/60 bg-tijolo-900/50 px-3 py-2 text-sm font-semibold text-tijolo-100">
             ⚠ {AVISO_CONTADOR}
@@ -149,7 +149,7 @@ export default function App() {
         )}
         {/* Seletor de ano */}
         <section className="ficha no-print p-5">
-          <p className="ficha-rotulo">Ficha 01 — Exercício</p>
+          <p className="ficha-rotulo">Ficha 01, Exercício</p>
           <h2 className="ficha-titulo mt-1">Ano da simulação</h2>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Ano da simulação">
             {ANOS.map((a) => (
@@ -193,7 +193,7 @@ export default function App() {
             <p className="ficha-rotulo">Impacto médio na margem</p>
             <p className="mt-1 font-serif text-2xl font-bold tabular-nums">
               {resumo.impactoMedioMargemPp === null ? (
-                <span className="delta-neutro">—</span>
+                <span className="delta-neutro">-</span>
               ) : resumo.impactoMedioMargemPp < 0 ? (
                 <span className="delta-tijolo">
                   ▼ {formatarPp(resumo.impactoMedioMargemPp)}{' '}
@@ -205,7 +205,7 @@ export default function App() {
                   <span className="text-xs font-normal">· ganho</span>
                 </span>
               ) : (
-                <span className="delta-neutro">— sem variação</span>
+                <span className="delta-neutro">, sem variação</span>
               )}
             </p>
             <p className="mt-1 text-xs text-tinta-fraca">
@@ -267,11 +267,11 @@ export default function App() {
             </li>
             <li>
               <strong>Imposto novo:</strong> (CBS + IBS) com a redução do item (zero, 60% ou 30%) mais o Imposto
-              Seletivo quando aplicável — calculado por fora, sobre a base.
+              Seletivo quando aplicável, calculado por fora, sobre a base.
             </li>
             <li>
               <strong>ICMS/ISS remanescente:</strong> a parcela de ICMS/ISS embutida encolhe ano a ano (100% em
-              2027–2028, 90% em 2029, …, 0% em 2033).
+              2027 a 2028, 90% em 2029, …, 0% em 2033).
             </li>
             <li>
               <strong>Preço novo:</strong> base líquida + imposto novo + ICMS/ISS remanescente. A margem em R$
@@ -291,7 +291,7 @@ export default function App() {
       <footer className="border-t border-taupe-linha bg-papel-ficha">
         <div className="mx-auto max-w-6xl px-4 py-5 text-sm text-tinta-fraca">
           <p>
-            <strong className="font-serif text-razao-900">repreco-27</strong> — simulador informativo, offline-first.
+            <strong className="font-serif text-razao-900">repreco-27</strong>, simulador informativo, offline-first.
             Nada do seu catálogo sai do navegador. {AVISO_CONTADOR}
           </p>
           <p className="mt-1">
