@@ -49,7 +49,7 @@ describe('validarAliquotas — objeto inteiro', () => {
   it('rejeita fatorIcmsIss acima de 1 (fração, não percentual)', () => {
     const dados = aliquotasPadrao()
     dados.anos['2029'].fatorIcmsIss = 90
-    expect(() => validarAliquotas(dados)).toThrow(/fator fora de 0–1/)
+    expect(() => validarAliquotas(dados)).toThrow(/fator fora de 0 a 1/)
   })
 
   it('rejeita referências e reduções inválidas', () => {
