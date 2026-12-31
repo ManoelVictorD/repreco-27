@@ -48,3 +48,17 @@ seria NÃO PASSA do próprio especialista.
 ## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
 
 ESP-20 PASSA em 2026-12-23: runbook generico de 4 itens substituido por roteiro especifico do repreco-27, com sintomas de calculo, CSV e aliquotas, comandos reais do package.json (check-frescor, perf-budget, a11y-check), mitigacao sem apagar o IndexedDB do usuario, rollback do Pages e limiar de 1% do docs/SLO.md. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.
+
+## Catálogo reprecificado, A200 em 31/12/2026
+
+HEAD base 2d97e18bedf91f11120b65bf1aba82ade08546fc. O arquivo do lojista entra pelo navegador e fica no IndexedDB; essa fronteira local define quase todos os vereditos.
+
+| Disciplina | Veredito | Leitura neste produto |
+| --- | --- | --- |
+| ESP-08 | N/A | docs/DESKTOP.md é molde; sem Electron, Tauri ou janela própria com o catálogo. |
+| ESP-09 | N/A | Nenhum aparelho ou canal de dispositivo; cálculo roda no navegador. |
+| ESP-10 | PASSA | Sintoma: tabela não recalcular ano a ano. Causa interna: base líquida, alíquota efetiva e validação por item, em docs/SLO.md. |
+| ESP-11 | N/A | Sem cadastro ou senha; item de catálogo não é identificador de pessoa. |
+| ESP-12 | PASSA | Padrão TypeScript em docs/CODIFICACAO-SEGURA.md, conferência de tipos e formato na entrega. |
+| ESP-13 | N/A | Nenhum operador recebe o catálogo; importação e exportação são atos de quem usa, no próprio aparelho. |
+| ESP-14 | PASSA | MC/DC de validarItem: preço inteiro, não negativo e dentro do teto, pares em tests/a200-especialistas.test.ts. |
