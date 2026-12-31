@@ -15,7 +15,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "autoprefixer": "^10.4.20",
     "axe-core": "4.14.1",
-    "fake-indexeddb": "6.2.5",
+    "fake-indexeddb": "6.2.9",
     "fast-check": "^4.11.0",
     "jsdom": "27.4.0",
     "playwright-core": "1.55.0",
