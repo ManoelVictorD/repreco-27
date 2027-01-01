@@ -18,3 +18,13 @@ bem definida; detalhe interno sem sintoma vai para painel e
 registro de investigação, sem chamado por cada variação interna.
 Falha escondida por repetição automática conta como causa a
 investigar no sinal interno, mesmo com a tela ainda respondendo.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Catálogo reprecificado errado vira prejuízo na prateleira, então o
+chamado pede urgência, ação e dano aparente juntos: o cálculo passa a
+entregar preço ou margem errados para quem exporta agora, existe
+conserto executável (corrigir a alíquota, reverter a entrega ou travar
+a exportação) e o erro já pode ter saído em CSV para a loja. Item sem
+preço, alíquota editada ilegível voltando à oficial e espera de QA
+ficam em registro e painel.

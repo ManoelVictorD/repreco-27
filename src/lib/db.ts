@@ -47,6 +47,8 @@ export async function carregarAliquotasEditadas(): Promise<AliquotasData | null>
   try {
     return JSON.parse(row.valor) as AliquotasData
   } catch {
+    // Aliquota editada corrompida no banco local: voltar a oficial
+    // e mais seguro que precificar com numero ilegivel.
     return null
   }
 }

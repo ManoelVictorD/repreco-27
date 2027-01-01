@@ -141,6 +141,8 @@ jobs:
           persist-credentials: false
       - name: Dependency review — bloqueia PR que introduza dependência vulnerável
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v4
+        with:
+          fail-on-severity: high
 
   trivy:
     name: Trivy (dependências)

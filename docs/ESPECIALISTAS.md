@@ -62,3 +62,29 @@ HEAD base 2d97e18bedf91f11120b65bf1aba82ade08546fc. O arquivo do lojista entra p
 | ESP-12 | PASSA | Padrão TypeScript em docs/CODIFICACAO-SEGURA.md, conferência de tipos e formato na entrega. |
 | ESP-13 | N/A | Nenhum operador recebe o catálogo; importação e exportação são atos de quem usa, no próprio aparelho. |
 | ESP-14 | PASSA | MC/DC de validarItem: preço inteiro, não negativo e dentro do teto, pares em tests/a200-especialistas.test.ts. |
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Disciplina | Veredito |
+|---|---|
+| ESP-15 performance | N/A |
+| ESP-16 acessibilidade | PASSA |
+| ESP-17 código limpo | PASSA |
+| ESP-18 documentação e DX | PASSA |
+| ESP-19 release e supply chain | PASSA |
+| ESP-20 observabilidade | PASSA |
+| ESP-21 dados, ML e IA | N/A |
+
+ESP-15, N/A por superfície inexistente: catálogo, margem e exportação são tabela e texto; varredura sem img de conteúdo, só ícone e baseline, logo nada para srcset e sizes.
+
+ESP-16, PASSA conferida: página única de reprecificação com título descritivo; ano, itens e alíquotas editadas mudam o conteúdo da mesma vista, sem nome de produto ou preço no título.
+
+ESP-17, PASSA aplicada: espera de seletor da QA visual virou aviso nomeado com seletor e causa; alíquota editada corrompida declara a volta à oficial, entrada inválida já se justificava, e o check-links declara o arquivo pulado.
+
+ESP-18, PASSA aplicada: .env.example novo lista CHROME_PATH, CHROMIUM_EXECUTABLE, ESP14_ROOT, VISUAL_TOOLS_DIR, FUZZ_RUNS e CI levantados do código; .gitignore já protegia .env e variantes.
+
+ESP-19, PASSA corrigida: a dependency review existia em pull request com SHA completo, mas sem fail-on-severity; acrescentado high nesta passada, sem afrouxar gate nenhum.
+
+ESP-20, PASSA aplicada: SLO com chamado próprio do catálogo, preço errado exportável com conserto executável e dano na prateleira juntos antes de interromper uma pessoa.
+
+ESP-21, N/A: reprecificação é fórmula tributária determinística ano a ano sobre o catálogo local; sem treino, inferência, embedding ou biblioteca de modelo, não há esquema de modelo a validar.
